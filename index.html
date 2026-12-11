@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Aeroplane Flight Delay Notification System</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eaf2f8;
+        }
+
+        header {
+            background: #003366;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 30px;
+        }
+
+        nav {
+            background: #00509e;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: yellow;
+        }
+
+        .container {
+            width: 80%;
+            max-width: 700px;
+            margin: 35px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px gray;
+        }
+
+        h2 {
+            text-align: center;
+            color: #003366;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 18px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #00509e;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #003366;
+        }
+
+        .result {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: #f0f8ff;
+            border-radius: 8px;
+            border-left: 5px solid #00509e;
+        }
+
+        .notification {
+            background: #fff3cd;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 5px;
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px auto;
+            width: 90%;
+        }
+
+        .feature {
+            background: white;
+            padding: 20px;
+            width: 220px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px gray;
+        }
+
+        .feature button {
+            margin-top: 10px;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+            transition: 0.3s;
+        }
+
+        .extra-section {
+            display: none;
+            width: 80%;
+            max-width: 700px;
+            margin: 25px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px gray;
+        }
+
+        .extra-section p {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .back-button {
+            margin-top: 15px;
+            background: #555;
+        }
+
+        footer {
+            background: #003366;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 40px;
+        }
+
+        .status {
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        @media(max-width: 600px) {
+            .container, .extra-section {
+                width: 85%;
+                padding: 20px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>✈ SKY ALERT</h1>
+    <p>Aeroplane Flight Delay Notification System</p>
+    <p>Your Journey, Our Priority!</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#flight">Check Flight</a>
+    <a href="#features">Services</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<!-- HOME AND ORIGINAL FLIGHT SEARCH -->
+
+<div class="container" id="home">
+
+    <h2>Welcome to Sky Alert</h2>
+
+    <p style="text-align:center;">
+        Check your flight details and get information
+        about delays and cancellations.
+    </p>
+
+    <h2 id="flight">Check Flight Status</h2>
+
+    <form onsubmit="checkFlight(event)">
+
+        <label>Passenger Name</label>
+        <input type="text" id="passenger"
+               placeholder="Enter your name" required>
+
+        <label>Flight Number</label>
+        <input type="text" id="flightNumber"
+               placeholder="Example: AI101" required>
+
+        <button type="submit">Check Flight Status</button>
+
+    </form>
+
+    <div class="result" id="result">
+
+        <h2>Flight Details</h2>
+
+        <p><b>Passenger:</b> <span id="pname"></span></p>
+        <p><b>Flight Number:</b> <span id="fnumber"></span></p>
+        <p><b>Airline:</b> <span id="airline"></span></p>
+        <p><b>From:</b> <span id="source"></span></p>
+        <p><b>To:</b> <span id="destination"></span></p>
+        <p><b>Departure:</b> <span id="departure"></span></p>
+
+        <p><b>Flight Status:</b>
+            <span class="status" id="status"></span>
+        </p>
+
+        <div class="notification">
+            <h3>🔔 Flight Notification</h3>
+            <p id="message"></p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- THREE CLICKABLE FEATURES -->
+
+<div class="features" id="features">
+
+    <div class="feature">
+        <h3>✈ Flight Tracking</h3>
+        <p>Check flight information easily.</p>
+        <button onclick="showFeature('tracking')">
+            Open Tracking
+        </button>
+    </div>
+
+    <div class="feature">
+        <h3>🔔 Delay Alerts</h3>
+        <p>Know about flight delays.</p>
+        <button onclick="showFeature('delay')">
+            Open Alerts
+        </button>
+    </div>
+
+    <div class="feature">
+        <h3>📅 Schedule Updates</h3>
+        <p>View departure information.</p>
+        <button onclick="showFeature('schedule')">
+            View Schedule
+        </button>
+    </div>
+
+</div>
+
+<!-- FLIGHT TRACKING SECTION -->
+
+<div class="extra-section" id="tracking">
+
+    <h2>✈ Flight Tracking</h2>
+
+    <p>Enter your flight number to check flight information.</p>
+
+    <input type="text" id="trackFlight"
+           placeholder="Example: AI101">
+
+    <button onclick="trackFlight()">Track Flight</button>
+
+    <div class="result" id="trackingResult">
+
+        <h3>Flight Tracking Details</h3>
+
+        <p><b>Flight Number:</b> <span id="trackNumber"></span></p>
+        <p><b>Airline:</b> <span id="trackAirline"></span></p>
+        <p><b>Route:</b> <span id="trackRoute"></span></p>
+        <p><b>Flight Status:</b> <span id="trackStatus"></span></p>
+
+    </div>
+
+    <button class="back-button" onclick="closeFeatures()">
+        Back to Home
+    </button>
+
+</div>
+
+<!-- DELAY ALERT SECTION -->
+
+<div class="extra-section" id="delay">
+
+    <h2>🔔 Flight Delay Alerts</h2>
+
+    <p>Enter your flight number to check delay information.</p>
+
+    <input type="text" id="delayFlight"
+           placeholder="Example: 6E202">
+
+    <button onclick="checkDelay()">Check Delay</button>
+
+    <div class="result" id="delayResult">
+
+        <h3>Delay Notification</h3>
+
+        <p><b>Flight Number:</b> <span id="delayNumber"></span></p>
+        <p><b>Status:</b> <span id="delayStatus"></span></p>
+        <p><b>Notification:</b> <span id="delayMessage"></span></p>
+
+    </div>
+
+    <button class="back-button" onclick="closeFeatures()">
+        Back to Home
+    </button>
+
+</div>
+
+<!-- SCHEDULE UPDATE SECTION -->
+
+<div class="extra-section" id="schedule">
+
+    <h2>📅 Schedule Updates</h2>
+
+    <p>Enter your flight number to view the schedule.</p>
+
+    <input type="text" id="scheduleFlight"
+           placeholder="Example: AI101">
+
+    <button onclick="checkSchedule()">View Schedule</button>
+
+    <div class="result" id="scheduleResult">
+
+        <h3>Flight Schedule Information</h3>
+
+        <p><b>Flight Number:</b> <span id="scheduleNumber"></span></p>
+        <p><b>Departure:</b> <span id="scheduleDeparture"></span></p>
+        <p><b>Arrival:</b> <span id="scheduleArrival"></span></p>
+        <p><b>Gate Number:</b> <span id="scheduleGate"></span></p>
+        <p><b>Terminal:</b> <span id="scheduleTerminal"></span></p>
+
+    </div>
+
+    <button class="back-button" onclick="closeFeatures()">
+        Back to Home
+    </button>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer id="contact">
+    <h3>SKY ALERT</h3>
+    <p>Aeroplane Flight Delay Notification System</p>
+    <p>Contact: support@skyalert.com</p>
+    <p>© 2026 All Rights Reserved</p>
+</footer>
+
+<script>
+
+// SAMPLE FLIGHT DATABASE
+
+const flights = {
+
+    "AI101": {
+        airline: "Air India",
+        source: "Bangalore",
+        destination: "Delhi",
+        departure: "09:00 AM",
+        arrival: "12:00 PM",
+        gate: "A12",
+        terminal: "Terminal 1",
+        status: "ON TIME",
+        message: "Your flight is on time. Have a safe journey!"
+    },
+
+    "6E202": {
+        airline: "IndiGo",
+        source: "Mumbai",
+        destination: "Bangalore",
+        departure: "11:00 AM",
+        arrival: "02:00 PM",
+        gate: "B05",
+        terminal: "Terminal 2",
+        status: "DELAYED",
+        message: "Your flight is delayed by 2 hours. Please wait for further updates."
+    },
+
+    "UK303": {
+        airline: "Air India Express",
+        source: "Chennai",
+        destination: "Hyderabad",
+        departure: "03:00 PM",
+        arrival: "04:30 PM",
+        gate: "C08",
+        terminal: "Terminal 1",
+        status: "CANCELLED",
+        message: "Your flight has been cancelled. Please contact the airline."
+    }
+
+};
+
+// GET FLIGHT INFORMATION
+
+function getFlight(number) {
+
+    let flight = number.toUpperCase().trim();
+
+    return flights[flight];
+
+}
+
+// ORIGINAL CHECK FLIGHT FUNCTION
+
+function checkFlight(event) {
+
+    event.preventDefault();
+
+    let passenger =
+        document.getElementById("passenger").value;
+
+    let flight =
+        document.getElementById("flightNumber").value.toUpperCase().trim();
+
+    let data = getFlight(flight);
+
+    if (!data) {
+        alert("Flight not found! Please enter a valid flight number.");
+        document.getElementById("result").style.display = "none";
+        return;
+    }
+
+    document.getElementById("pname").textContent = passenger;
+    document.getElementById("fnumber").textContent = flight;
+    document.getElementById("airline").textContent = data.airline;
+    document.getElementById("source").textContent = data.source;
+    document.getElementById("destination").textContent = data.destination;
+    document.getElementById("departure").textContent = data.departure;
+
+    document.getElementById("status").textContent = data.status;
+    document.getElementById("message").textContent = data.message;
+
+    setStatusColor("status", data.status);
+
+    document.getElementById("result").style.display = "block";
+
+}
+
+// SHOW SELECTED FEATURE
+
+function showFeature(id) {
+
+    closeFeatures();
+
+    document.getElementById(id).style.display = "block";
+
+    document.getElementById(id).scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+// CLOSE ALL FEATURE SECTIONS
+
+function closeFeatures() {
+
+    document.getElementById("tracking").style.display = "none";
+    document.getElementById("delay").style.display = "none";
+    document.getElementById("schedule").style.display = "none";
+
+}
+
+// FLIGHT TRACKING FUNCTION
+
+function trackFlight() {
+
+    let flight = document.getElementById("trackFlight").value;
+
+    let data = getFlight(flight);
+
+    if (!data) {
+        alert("Flight not found! Enter AI101, 6E202 or UK303.");
+        document.getElementById("trackingResult").style.display = "none";
+        return;
+    }
+
+    document.getElementById("trackNumber").textContent = flight.toUpperCase();
+    document.getElementById("trackAirline").textContent = data.airline;
+
+    document.getElementById("trackRoute").textContent =
+        data.source + " to " + data.destination;
+
+    document.getElementById("trackStatus").textContent = data.status;
+
+    setStatusColor("trackStatus", data.status);
+
+    document.getElementById("trackingResult").style.display = "block";
+
+}
+
+// DELAY ALERT FUNCTION
+
+function checkDelay() {
+
+    let flight = document.getElementById("delayFlight").value;
+
+    let data = getFlight(flight);
+
+    if (!data) {
+        alert("Flight not found! Enter AI101, 6E202 or UK303.");
+        document.getElementById("delayResult").style.display = "none";
+        return;
+    }
+
+    document.getElementById("delayNumber").textContent = flight.toUpperCase();
+
+    document.getElementById("delayStatus").textContent = data.status;
+
+    document.getElementById("delayMessage").textContent = data.message;
+
+    setStatusColor("delayStatus", data.status);
+
+    document.getElementById("delayResult").style.display = "block";
+
+}
+
+// SCHEDULE UPDATE FUNCTION
+
+function checkSchedule() {
+
+    let flight = document.getElementById("scheduleFlight").value;
+
+    let data = getFlight(flight);
+
+    if (!data) {
+        alert("Flight not found! Enter AI101, 6E202 or UK303.");
+        document.getElementById("scheduleResult").style.display = "none";
+        return;
+    }
+
+    document.getElementById("scheduleNumber").textContent = flight.toUpperCase();
+
+    document.getElementById("scheduleDeparture").textContent = data.departure;
+
+    document.getElementById("scheduleArrival").textContent = data.arrival;
+
+    document.getElementById("scheduleGate").textContent = data.gate;
+
+    document.getElementById("scheduleTerminal").textContent = data.terminal;
+
+    document.getElementById("scheduleResult").style.display = "block";
+
+}
+
+// CHANGE STATUS COLOUR
+
+function setStatusColor(id, status) {
+
+    let element = document.getElementById(id);
+
+    if (status == "ON TIME") {
+        element.style.color = "green";
+    }
+
+    else if (status == "DELAYED") {
+        element.style.color = "orange";
+    }
+
+    else {
+        element.style.color = "red";
+    }
+
+}
+
+</script>
+
+</body>
+</html>
