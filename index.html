@@ -166,6 +166,72 @@
                 margin: 8px;
             }
         }
+
+.info-box {
+    background: #f0f8ff;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 8px;
+    border-left: 5px solid #00509e;
+}
+
+.info-box h3 {
+    color: #003366;
+}
+
+.statistics {
+    width: 85%;
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px gray;
+}
+
+.statistics h2 {
+    color: #003366;
+    text-align: center;
+}
+
+.graph {
+    width: 100%;
+    height: 280px;
+    display: block;
+    margin: 15px auto;
+}
+
+.country-section {
+    width: 85%;
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px gray;
+}
+
+.country-card {
+    background: #f0f8ff;
+    padding: 15px;
+    margin: 10px;
+    border-radius: 8px;
+    flex: 1 1 180px;
+    text-align: center;
+}
+
+.country-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+@media(max-width:600px) {
+    .statistics, .country-section {
+        width: 85%;
+        padding: 15px;
+    }
+}
     </style>
 </head>
 
@@ -182,6 +248,8 @@
     <a href="#flight">Check Flight</a>
     <a href="#features">Services</a>
     <a href="#contact">Contact</a>
+   <a href="#countries">Countries</a>
+   <a href="#statistics">Statistics</a>
 </nav>
 
 <!-- HOME AND ORIGINAL FLIGHT SEARCH -->
@@ -201,7 +269,38 @@
 
         <label>Passenger Name</label>
         <input type="text" id="passenger"
-               placeholder="Enter your name" required>
+               placeholder="Enter your name" required> 
+       <p><b>Nationality:</b> 
+      <span id="passengerNationality"></span></p>
+
+      <p><b>Number of Passengers:</b>
+      <span id="passengerCountDisplay"></span></p>
+      
+      <p><b>Departure Country:</b>
+     <span id="sourceCountry"></span></p>
+
+     <p><b>Destination Country:</b>
+    <span id="destinationCountry"></span></p>  
+       
+        <label>Passenger Nationality</label>
+        <input type="text" id="nationality" required>
+               <option value="">Select
+        Nationality<\option>
+            <option>Indian</option>
+           <option>American</option>
+           <option>British</option>
+           <option>Singaporean</option>
+           <option>UAE</option>
+      </select>
+
+        <label>Number of Passenger</label>
+        <select id="passengerCount">
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+            <option>5</option>
+       </select>
 
         <label>Flight Number</label>
         <input type="text" id="flightNumber"
@@ -354,14 +453,94 @@
     </button>
 
 </div>
+<!-- COUNTRY INFORMATION -->
 
+<div class="country-section" id="countries">
+
+    <h2>🌍 Countries Information</h2>
+
+    <p style="text-align:center;">
+        Explore countries connected through our sample flight system.
+    </p>
+
+    <div class="country-list">
+
+        <div class="country-card">
+            <h3>🇮🇳 India</h3>
+            <p>Capital: New Delhi</p>
+            <p>Currency: Indian Rupee</p>
+        </div>
+
+        <div class="country-card">
+            <h3>🇺🇸 USA</h3>
+            <p>Capital: Washington DC</p>
+            <p>Currency: US Dollar</p>
+        </div>
+
+        <div class="country-card">
+            <h3>🇬🇧 United Kingdom</h3>
+            <p>Capital: London</p>
+            <p>Currency: Pound Sterling</p>
+        </div>
+
+        <div class="country-card">
+            <h3>🇦🇪 UAE</h3>
+            <p>Capital: Abu Dhabi</p>
+            <p>Currency: UAE Dirham</p>
+        </div>
+
+        <div class="country-card">
+            <h3>🇸🇬 Singapore</h3>
+            <p>Capital: Singapore</p>
+            <p>Currency: Singapore Dollar</p>
+        </div>
+
+    </div>
+
+</div>
+<!-- FLIGHT STATISTICS -->
+
+<div class="statistics" id="statistics">
+
+    <h2>📊 Flight Statistics Dashboard</h2>
+
+    <p style="text-align:center;">
+        Flight Status Overview
+    </p>
+
+    <canvas id="statusGraph"
+            class="graph"
+            width="700"
+            height="280">
+    </canvas>
+
+    <hr>
+
+    <h2>📈 Weekly Flight Ups and Downs</h2>
+
+    <p style="text-align:center;">
+        Sample flight activity during the week
+    </p>
+
+    <canvas id="weeklyGraph"
+            class="graph"
+            width="700"
+            height="280">
+    </canvas>
+
+    <p style="text-align:center;">
+        Note: These are demonstration statistics,
+        not actual airport flight records.
+    </p>
+
+</div>
 <!-- FOOTER -->
 
 <footer id="contact">
     <h3>SKY ALERT</h3>
     <p>Aeroplane Flight Delay Notification System</p>
     <p>Contact: support@skyalert.com</p>
-    <p>© 2026 All Rights Reserved</p>
+    <p>© 2026 All Rights Reserved</p><!-- FLIGHT STATISTICS -->
 </footer>
 
 <script>
@@ -439,6 +618,14 @@ function checkFlight(event) {
     }
 
     document.getElementById("pname").textContent = passenger;
+    document.getElementById("passengerNationality").textContent =
+    document.getElementById("nationality").value;
+    document.getElementById("passengerCountDisplay").textContent =
+    document.getElementById("passengerCount").value;
+    document.getElementById("sourceCountry").textContent =
+    data.sourceCountry;
+    document.getElementById("destinationCountry").textContent =
+    data.destinationCountry;
     document.getElementById("fnumber").textContent = flight;
     document.getElementById("airline").textContent = data.airline;
     document.getElementById("source").textContent = data.source;
@@ -579,8 +766,149 @@ function setStatusColor(id, status) {
     }
 
 }
+// FLIGHT STATUS BAR GRAPH
 
+function drawStatusGraph() {
+
+    let canvas = document.getElementById("statusGraph");
+    let ctx = canvas.getContext("2d");
+
+    let onTime = 0;
+    let delayed = 0;
+    let cancelled = 0;
+
+    Object.values(flights).forEach(function(flight) {
+
+        if (flight.status === "ON TIME") onTime++;
+        else if (flight.status === "DELAYED") delayed++;
+        else if (flight.status === "CANCELLED") cancelled++;
+
+    });
+
+    let values = [onTime, delayed, cancelled];
+    let labels = ["On Time", "Delayed", "Cancelled"];
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    let max = Math.max(1, ...values);
+
+    ctx.font = "16px Arial";
+    ctx.fillStyle = "#003366";
+
+    labels.forEach(function(label, i) {
+
+        let x = 120 + i * 190;
+        let height = values[i] / max * 150;
+        let y = 210 - height;
+
+        ctx.fillStyle = "#00509e";
+        ctx.fillRect(x, y, 85, height);
+
+        ctx.fillStyle = "#003366";
+        ctx.textAlign = "center";
+
+        ctx.fillText(values[i], x + 42, y - 10);
+        ctx.fillText(label, x + 42, 240);
+
+    });
+
+}
+
+// WEEKLY FLIGHT ACTIVITY GRAPH
+
+function drawWeeklyGraph() {
+
+    let canvas = document.getElementById("weeklyGraph");
+    let ctx = canvas.getContext("2d");
+
+    let days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+    // SAMPLE FLIGHT ACTIVITY DATA
+    let values = [20, 35, 25, 50, 40, 65, 45];
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Draw graph axes
+
+    ctx.beginPath();
+    ctx.moveTo(60, 20);
+    ctx.lineTo(60, 220);
+    ctx.lineTo(660, 220);
+    ctx.strokeStyle = "#333";
+    ctx.stroke();
+
+    // Draw horizontal grid lines
+
+    for (let i = 0; i <= 100; i += 20) {
+
+        let y = 220 - i * 2;
+
+        ctx.beginPath();
+        ctx.moveTo(60, y);
+        ctx.lineTo(660, y);
+        ctx.strokeStyle = "#ddd";
+        ctx.stroke();
+
+        ctx.fillStyle = "#333";
+        ctx.textAlign = "right";
+        ctx.fillText(i, 48, y + 5);
+    }
+
+    // Draw activity line
+
+    ctx.beginPath();
+
+    values.forEach(function(value, i) {
+
+        let x = 80 + i * 90;
+        let y = 220 - value * 2;
+
+        if (i === 0) {
+            ctx.moveTo(x, y);
+        } else {
+            ctx.lineTo(x, y);
+        }
+
+    });
+
+    ctx.strokeStyle = "#00509e";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Draw points and day labels
+
+    values.forEach(function(value, i) {
+
+        let x = 80 + i * 90;
+        let y = 220 - value * 2;
+
+        ctx.beginPath();
+        ctx.arc(x, y, 5, 0, Math.PI * 2);
+        ctx.fillStyle = "#e67e22";
+        ctx.fill();
+
+        ctx.fillStyle = "#003366";
+        ctx.textAlign = "center";
+
+        ctx.fillText(value, x, y - 12);
+        ctx.fillText(days[i], x, 245);
+
+    });
+
+    ctx.textAlign = "left";
+    ctx.fillText("Sample flights", 60, 15);
+
+}
+
+// DISPLAY BOTH GRAPHS
+
+window.onload = function() {
+    drawStatusGraph();
+    drawWeeklyGraph();
+};
 </script>
 
 </body>
+
+    
 </html>
